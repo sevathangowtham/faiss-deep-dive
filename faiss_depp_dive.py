@@ -31,7 +31,7 @@ print("Vectors stored after add():", index.ntotal)
 
 query = np.array([[1.0 , 1.1]], dtype= 'float32')
 
-k = 3
+k = 2
 distence , ids = index.search(query,2 )
 
 print(distence, ids)
@@ -59,6 +59,7 @@ faq = [
     "Do you offer discounts for students?",
     "How do I update my credit card details?",
     "Can I change my delivery address after ordering?",
+    "any query you can reach out sevathangowtham@gmail.com"
 ]
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
@@ -68,10 +69,10 @@ faq_vecs = model.encode(faq).astype("float32")
 index = faiss.IndexFlatL2(faq_vecs.shape[1])
 index.add(faq_vecs)
 
-user_question = "I can't get into my account"
+user_question = "can i get uspport mail"
 q_vec = model.encode([user_question]).astype("float32")
 
 distances, ids = index.search(q_vec, 3)
 
 for dist, i in zip(distances[0], ids[0]):
-    print(f"id {i} | {faq[i]} | distance {dist:.3f}")
+    print(f"id {i} | {faq[i]}  distance {dist:.3f}")
